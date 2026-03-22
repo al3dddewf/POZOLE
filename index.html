@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Milagro para Ra</title>
+    <style>
+        :root {
+            --color-petalo: #fff176; /* Amarillo suave brillante */
+            --color-petalo-oscuro: #fbc02d; /* Amarillo dorado para profundidad */
+            --color-centro: #f57f17; /* Naranja dorado intenso */
+            --color-tallo: #66bb6a; /* Verde vida */
+            --color-texto: #ffffff; /* Texto blanco puro */
+            --color-fondo: #0a0e17; /* Fondo azul noche muy oscuro */
+            --color-destello: #ffffff; /* Destellos blancos */
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--color-fondo);
+            font-family: 'Georgia', serif; /* Fuente más elegante */
+            overflow: hidden;
+            perspective: 1000px; /* Para efecto 3D */
+        }
+
+        /* Destellos de fondo (Estrellas/Milagros) */
+        .destellos {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .destello {
+            position: absolute;
+            background-color: var(--color-destello);
+            border-radius: 50%;
+            opacity: 0;
+            animation: destellar var(--duracion, 3s) infinite var(--retraso, 0s);
+        }
+
+        .contenedor-flores {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 60px;
+            z-index: 10;
+            opacity: 0;
+            animation: aparecerContenedor 1s ease-out 1s forwards;
+        }
+
+        .flor {
+            position: relative;
+            transform-style: preserve-3d;
+        }
+
+        /* Animación de giro suave para toda la flor */
+        .flor-inner {
+            animation: girarFlor 15s linear infinite;
+        }
+
+        .petalos {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            transform-style: preserve-3d;
+        }
+
+        .petalo {
+            position: absolute;
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-petalo), var(--color-petalo-oscuro));
+            border-radius: 0 50% 50% 50%;
+            top: 50%;
+            left: 50%;
+            transform-origin: 0% 0%; /* Origen para la rotación de formación */
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(255, 235, 59, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: formarPetalo 2s ease-out forwards;
+        }
+
+        /* Pétalos individuales con retrasos para el efecto de armado */
+        .p1 { transform: rotate(0deg) translate(-50%, -50%) scale(0); animation-delay: 1.0s; }
+        .p2 { transform: rotate(45deg) translate(-50%, -50%) scale(0); animation-delay: 1.2s; }
+        .p3 { transform: rotate(90deg) translate(-50%, -50%) scale(0); animation-delay: 1.4s; }
+        .p4 { transform: rotate(135deg) translate(-50%, -50%) scale(0); animation-delay: 1.6s; }
+        .p5 { transform: rotate(180deg) translate(-50%, -50%) scale(0); animation-delay: 1.8s; }
+        .p6 { transform: rotate(225deg) translate(-50%, -50%) scale(0); animation-delay: 2.0s; }
+        .p7 { transform: rotate(270deg) translate(-50%, -50%) scale(0); animation-delay: 2.2s; }
+        .p8 { transform: rotate(315deg) translate(-50%, -50%) scale(0); animation-delay: 2.4s; }
+
+        .centro {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, var(--color-centro), #e65100);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(245, 127, 23, 0.6);
+            opacity: 0;
+            animation: aparecerCentro 1.5s ease-out 2.6s forwards;
+        }
+
+        .tallo {
+            width: 10px;
+            height: 180px;
+            background: linear-gradient(to bottom, var(--color-tallo), #2e7d32);
+            margin: -10px auto 0;
+            border-radius: 0 0 5px 5px;
+            opacity: 0;
+            transform: scaleY(0);
+            transform-origin: top center;
+            animation: aparecerTallo 1s ease-out 3s forwards;
+        }
+
+        .mensaje {
+            text-align: center;
+            color: var(--color-texto);
+            opacity: 0;
+            max-width: 80%;
+            animation: subirTextoMagico 3s ease-out 3.5s forwards;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* KEYFRAMES DE ANIMACIONES */
+
+        @keyframes aparecerContenedor {
+            to { opacity: 1; }
+        }
+
+        @keyframes destellar {
+            0%, 100% { opacity: 0; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-20px) scale(1.2); }
+        }
+
+        @keyframes formarPetalo {
+            0% { opacity: 0; transform: rotate(var(--rotacion)) translate(-50%, -50%) scale(0); }
+            50% { opacity: 0.5; transform: rotate(var(--rotacion)) translate(-50%, -50%) scale(1.1); }
+            100% { opacity: 1; transform: rotate(var(--rotacion)) translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes aparecerCentro {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+            70% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes aparecerTallo {
+            to { opacity: 1; transform: scaleY(1); }
+        }
+
+        @keyframes girarFlor {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        @keyframes subirTextoMagico {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Configurar la rotación de cada pétalo en la animación */
+        .p1 { --rotacion: 0deg; }
+        .p2 { --rotacion: 45deg; }
+        .p3 { --rotacion: 90deg; }
+        .p4 { --rotacion: 135deg; }
+        .p5 { --rotacion: 180deg; }
+        .p6 { --rotacion: 225deg; }
+        .p7 { --rotacion: 270deg; }
+        .p8 { --rotacion: 315deg; }
+
+    </style>
+</head>
+<body>
+
+    <div class="destellos" id="destellos"></div>
+
+    <div class="contenedor-flores">
+        <div class="flor">
+            <div class="flor-inner">
+                <div class="petalos">
+                    <div class="centro"></div>
+                    <div class="petalo p1"></div>
+                    <div class="petalo p2"></div>
+                    <div class="petalo p3"></div>
+                    <div class="petalo p4"></div>
+                    <div class="petalo p5"></div>
+                    <div class="petalo p6"></div>
+                    <div class="petalo p7"></div>
+                    <div class="petalo p8"></div>
+                </div>
+            </div>
+            <div class="tallo"></div>
+        </div>
+
+        <div class="flor" style="transform: scale(1.2);">
+            <div class="flor-inner" style="animation-delay: -3s;">
+                <div class="petalos">
+                    <div class="centro"></div>
+                    <div class="petalo p1"></div>
+                    <div class="petalo p2"></div>
+                    <div class="petalo p3"></div>
+                    <div class="petalo p4"></div>
+                    <div class="petalo p5"></div>
+                    <div class="petalo p6"></div>
+                    <div class="petalo p7"></div>
+                    <div class="petalo p8"></div>
+                </div>
+            </div>
+            <div class="tallo"></div>
+        </div>
+
+        <div class="flor">
+            <div class="flor-inner" style="animation-delay: -7s;">
+                <div class="petalos">
+                    <div class="centro"></div>
+                    <div class="petalo p1"></div>
+                    <div class="petalo p2"></div>
+                    <div class="petalo p3"></div>
+                    <div class="petalo p4"></div>
+                    <div class="petalo p5"></div>
+                    <div class="petalo p6"></div>
+                    <div class="petalo p7"></div>
+                    <div class="petalo p8"></div>
+                </div>
+            </div>
+            <div class="tallo"></div>
+        </div>
+    </div>
+
+    <div class="mensaje">
+        <h1>Para La Migagera</h1>
+        <p>"Que estas flores amarillas te recuerden que, incluso en la noche más oscura, la luz de un milagro siempre está a punto de florecer."</p>
+    </div>
+
+    <script>
+        // Script simple para generar destellos aleatorios en el fondo
+        const contenedorDestellos = document.getElementById('destellos');
+        for (let i = 0; i < 50; i++) {
+            const destello = document.createElement('div');
+            destello.className = 'destello';
+            destello.style.width = Math.random() * 5 + 'px';
+            destello.style.height = destello.style.width;
+            destello.style.top = Math.random() * 100 + '%';
+            destello.style.left = Math.random() * 100 + '%';
+            destello.style.setProperty('--duracion', Math.random() * 3 + 2 + 's');
+            destello.style.setProperty('--retraso', Math.random() * 5 + 's');
+            contenedorDestellos.appendChild(destello);
+        }
+    </script>
+
+</body>
+</html>
